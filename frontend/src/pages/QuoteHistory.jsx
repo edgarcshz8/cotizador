@@ -91,7 +91,7 @@ export default function QuoteHistory() {
                     {q.client_contact && <p className="text-xs text-gray-400">{q.client_contact}</p>}
                   </td>
                   <td className="px-5 py-3 text-gray-500 text-xs">
-                    {new Date(q.created_at).toLocaleDateString('es-CL')}
+                    {new Date(q.created_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' })}
                   </td>
                   <td className="px-5 py-3 text-right font-semibold text-xs">
                     {fmt(q.total, q.currency)}
@@ -132,7 +132,7 @@ export default function QuoteHistory() {
             <div>
               <p className="font-bold text-gray-900">{detail.quote_number}</p>
               <p className="text-xs text-gray-400 mt-0.5">
-                {new Date(detail.created_at).toLocaleDateString('es-CL')}
+                {new Date(detail.created_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' })}
               </p>
             </div>
             <div className="flex items-center gap-2">

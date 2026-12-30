@@ -53,10 +53,11 @@ export function generatePDF(data) {
        .text(companyLocation, M, 68, { width: CW * 0.55 });
   }
 
-  const dateStr   = new Date(created_at).toLocaleDateString('es-CL');
+  const TZ = { timeZone: 'America/Santiago' };
+  const dateStr   = new Date(created_at).toLocaleDateString('es-CL', TZ);
   const validDate = new Date(
     new Date(created_at).getTime() + (valid_days || 30) * 86400000
-  ).toLocaleDateString('es-CL');
+  ).toLocaleDateString('es-CL', TZ);
 
   const rx = PW - M - 145;
   doc.font('Helvetica').fontSize(8).fillColor('#bfdbfe').text('COTIZACIÓN', rx, 28);
