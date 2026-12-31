@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
+  cotizador-backend:
     build: ./backend
     restart: unless-stopped
     environment:
@@ -34,6 +34,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - dokploy-network
 
   frontend:
     build: ./frontend
@@ -41,7 +44,11 @@ services:
     expose:
       - "80"
     depends_on:
-      - backend
+      - cotizador-backend
 
 volumes:
   pgdata_v3:
+
+networks:
+  dokploy-network:
+    external: true
